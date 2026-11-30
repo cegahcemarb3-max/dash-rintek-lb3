@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rintek LB3 Kota Semarang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain public-service guide, Swiss clarity with a playful app-like finish
+   IDEA: a mobile app dashboard / Swiss info poster for one regulation
+   PICTURE: three squircle cards under the title: lime flow summary, blue panduan, lilac TPLB3 drums
+   COLOUR and TYPE: light only, black + grey headline pairs, Breadcrumbs lime #e2ef84, soft blue and lilac; Inter Tight 800 + Inter
+   LAYOUT: pill nav, title + update/contact, card row, then bands: Kewajiban (chain), Alur (tabs), Cara menyusun, TPLB3, Dokumen */
+:root{color-scheme:light;
+--bg:#f5f5f3;--card:#ffffff;--ink:#111111;
+--mute:#9a9a96;--soft:#5c5c58;--line:#e6e6e2;
+--lime:#e2ef84;--limeInk:#1a1f00;--blue:#cfe7ee;--lilac:#e8ddf7;--pill:#111;--pillInk:#fff}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+h1,h2,h3,.big,summary,.no,.chd h3{font-family:'Inter Tight',Inter,sans-serif}
+h1,h2,h3{margin:0;line-height:1;letter-spacing:-.03em;word-spacing:.04em;text-wrap:balance}
+h1{font-size:clamp(40px,6.2vw,84px);font-weight:800;letter-spacing:-.04em;word-spacing:.06em;line-height:.98;max-width:14ch}
+h2{font-size:clamp(34px,4.6vw,54px);font-weight:800;letter-spacing:-.04em;word-spacing:.05em}
+h3{font-size:21px;font-weight:700;letter-spacing:-.025em}
+.g{color:var(--mute)}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,19px);font-weight:400;color:var(--soft);max-width:62ch}
+
+nav{position:sticky;top:12px;z-index:5;display:flex;justify-content:center;padding:0 12px}
+.navin{position:relative}
+#menuBtn{font:inherit;display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 6px 6px 20px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 28px #0000000f;cursor:pointer;font-weight:800;font-size:15.5px}
+#menuBtn .lbl{color:var(--mute);font-weight:700}
+#menuBtn .chev{width:40px;height:40px;border-radius:50%;background:var(--pill);color:var(--pillInk);display:grid;place-items:center;transition:transform .2s}
+#menuBtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max(100%,260px);display:grid;gap:2px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 16px 40px #0000001f}
+.menu[hidden]{display:none}
+.menu a{text-decoration:none;font-weight:700;font-size:16px;padding:0 16px;border-radius:18px;min-height:46px;display:flex;align-items:center;color:var(--soft)}
+.menu a:hover{background:var(--bg);color:var(--ink)}
+.menu a.on{background:var(--lime);color:var(--limeInk)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+/* hero */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;padding-top:clamp(28px,5vw,64px)}
+.meta{display:grid;gap:14px;font-size:15px;color:var(--soft);max-width:340px}
+.meta b{display:block;color:var(--ink);font-weight:800;font-size:13px;margin-bottom:2px}
+.cards{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:clamp(28px,4vw,48px)}
+.sq{display:flex;flex-direction:column;justify-content:space-between;gap:20px;border-radius:32px;padding:24px;text-decoration:none;min-height:300px;transition:transform .2s}
+.sq:hover{transform:translateY(-3px)}
+.sq.lime{background:var(--lime);color:var(--limeInk)}.sq.blue{background:var(--blue)}.sq.lilac{background:var(--lilac)}
+.chd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chd h3{font-size:clamp(24px,2.4vw,30px)}
+.arrow{flex:none;width:42px;height:42px;border-radius:50%;background:#ffffffcc;display:grid;place-items:center;color:#111;font-weight:800;font-size:18px}
+.mini{display:grid;gap:0}
+.mini div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;font-weight:500;font-size:15.5px;line-height:1.35;padding-bottom:14px;position:relative}
+.mini div::before{content:"";width:14px;height:14px;border-radius:50%;border:3px solid var(--limeInk);margin-top:2px;background:var(--lime)}
+.mini div:last-child::before{background:var(--limeInk)}
+.mini div:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:19px;bottom:0;width:3px;background:var(--limeInk);opacity:.35}
+.mini div:last-child{padding-bottom:0}
+.more{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#111;color:#fff;font-size:15px;font-weight:800}
+.more::after{content:"→";transition:transform .2s}
+.sq:hover .more::after{transform:translateX(4px)}
+.small{font-size:14.5px;font-weight:600;color:var(--soft)}
+.bars{display:grid;gap:8px}
+.bar{height:10px;border-radius:10px;background:#00000014}.bar span{display:block;height:100%;border-radius:10px;background:var(--ink)}
+
+/* kewajiban */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.chain{display:grid;gap:0}
+.link{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;position:relative;padding-bottom:12px}
+.link:not(:last-child)::after{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:var(--line)}
+.dot{width:56px;height:56px;border-radius:20px;background:var(--card);display:grid;place-items:center;font-weight:900;font-size:20px}
+.link:last-child .dot{background:var(--lime);color:var(--limeInk)}
+.box{background:var(--card);border-radius:24px;padding:18px 22px}
+.link:last-child .box{background:var(--pill);color:var(--pillInk)}
+.box p{color:var(--soft);margin-top:4px;font-size:15.5px}
+.link:last-child .box p{color:inherit;opacity:.75}
+.callout{margin-top:22px;background:var(--lime);color:var(--limeInk);border-radius:24px;padding:20px 22px;font-weight:700;font-size:17px}
+
+/* alur */
+.tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;width:100%;max-width:620px;margin:28px 0 22px;padding:6px;border-radius:26px;background:var(--bg);border:1px solid var(--line)}
+.tabs button{font:inherit;font-weight:800;font-size:15px;line-height:1.2;text-align:center;border:0;background:none;color:var(--soft);min-height:52px;padding:8px 14px;border-radius:20px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pill);color:var(--pillInk)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.step{background:var(--bg);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.sh{display:flex;align-items:center;gap:10px}
+.no{flex:none;width:40px;height:40px;border-radius:50%;background:var(--pill);color:var(--pillInk);display:grid;place-items:center;font-weight:900;font-size:18px}
+.step.hl .no{background:var(--limeInk);color:var(--lime)}
+.step .who{font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--card)}
+.step.hl{background:var(--lime);color:var(--limeInk)}.step.hl .who{background:#ffffffaa}
+.step p{opacity:.8;font-size:15.5px}
+.note{margin-top:16px;padding:16px 20px;border-radius:20px;border:1.5px dashed var(--line);color:var(--soft);font-size:15.5px}
+
+/* cara menyusun */
+.sys{display:grid;gap:8px}
+.sys details{background:var(--card);border-radius:22px;padding:0 20px}
+.sys summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-weight:800;font-size:18px}
+.sys summary::-webkit-details-marker{display:none}
+.sys summary small{display:block;font-weight:600;font-size:15px;color:var(--soft)}
+.sys .pm{flex:none;width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:900;transition:transform .2s}
+.sys details[open] .pm{transform:rotate(45deg);background:var(--lime);color:var(--limeInk)}
+.sys ul{margin:0 0 18px;padding-left:20px;color:var(--soft)}
+.sys li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;background:var(--pill);color:var(--pillInk);margin-top:26px}
+.btn.off{opacity:.45;pointer-events:none}
+
+/* tplb3 */
+.tp{background:var(--pill);color:var(--pillInk);border-radius:32px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tp h2 .g{color:#8a8a84}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px solid #ffffff40;border-radius:999px;padding:9px 15px;font-weight:700;font-size:15px}
+
+.konsul{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:clamp(24px,3vw,36px);background:#ebebe9;color:var(--ink);border-radius:28px;padding:18px 18px 18px 26px}
+.konsul p{font-weight:600;font-size:17px;max-width:68ch}
+.konsul p span{color:var(--soft);font-weight:400}
+.kt{display:grid;gap:10px}
+.ptsp{display:flex;gap:10px;font-size:15.5px!important;font-weight:600}.ptsp::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--ink);margin-top:7px}
+.kbtn{display:flex;flex-wrap:wrap;gap:8px}
+.kbtn a,.kbtn div{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none}
+.kbtn .wa{background:var(--pill);color:var(--pillInk)}.kbtn .wa.off{opacity:.45;pointer-events:none}
+.kbtn .mpp{background:#fff;color:var(--ink)}
+/* dokumen */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:28px}
+.res{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:200px;padding:22px;border-radius:28px;text-decoration:none;background:var(--bg);transition:transform .2s}
+.res:hover{transform:translateY(-3px)}
+.res .k{font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:#ffffffaa;align-self:flex-start;color:#111}
+.res.off{opacity:.55;pointer-events:none}
+.res h3{font-size:22px}
+.res p{color:var(--soft);font-size:15px;margin-top:6px}
+.res.lime{background:var(--lime);color:var(--limeInk)}.res.lime p{color:#1a1f00b0}
+.res.blue{background:var(--blue)}.res.lilac{background:var(--lilac)}
+.foot{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sq.lime{grid-column:1/-1}.grid2,.tp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.sq{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.res,.sq{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigasi"><div class="navin">
+<button id="menuBtn" aria-expanded="false" aria-controls="nav"><span><span class="lbl">Menu · </span><span id="cur">Beranda</span></span><span class="chev">▾</span></button>
+<div class="menu" id="nav" hidden>
+<a href="#beranda" class="on">Beranda</a><a href="#kewajiban">Kewajiban</a><a href="#alur">Alur</a><a href="#cara-menyusun">Cara menyusun</a><a href="#dokumen">Unduh Dokumen</a>
+</div>
+</div></nav>
+
+<header id="beranda" class="band" style="padding-bottom:0"><div class="wrap">
+<div class="top">
+<h1>Rincian Teknis Penyimpanan Limbah B3 <span class="g">Kota Semarang</span></h1>
+<div class="meta">
+<div><b>Terakhir diperbarui</b><span id="upd">30 November 2026</span></div>
+</div>
+</div>
+
+<div class="konsul" role="note">
+<div class="kt"><p>Perlu konsultasi rintek? <span>Konsultasi dapat dilakukan melalui WhatsApp, atau secara langsung di Mall Pelayanan Publik Kota Semarang.</span></p>
+<p class="ptsp">Permohonan integrasi rintek hanya dapat diajukan bersama permohonan Persetujuan Lingkungan atau Perubahan Persetujuan Lingkungan melalui DPMPTSP Kota Semarang, tidak melalui DLH.</p></div>
+<div class="kbtn"><a class="wa" id="waBtn">Konsultasi via WhatsApp</a><a class="mpp" href="https://www.google.com/search?q=Mall+Pelayanan+Publik+Kota+Semarang+Lokasi" target="_blank" rel="noopener">Lokasi Mall Pelayanan Publik ↗</a></div>
+</div>
+
+<div class="cards">
+<a class="sq lime" href="#alur">
+<div class="chd"><h3>Tahapan Integrasi Rintek LB3</h3></div>
+<div class="mini">
+<div>Pelaku Usaha menyusun Dokumen Rincian Teknis Penyimpanan Limbah B3</div>
+<div>Pelaku Usaha mengajukan permohonan Persetujuan Lingkungan atau Perubahan Persetujuan Lingkungan satu pintu melalui DPMPTSP Kota Semarang</div>
+<div>Rintek terbit sebagai lampiran pada Surat Keputusan Persetujuan Lingkungan atau Perubahan Persetujuan Lingkungan yang ditandatangani Kepala DPMPTSP atas nama Wali Kota Semarang</div>
+</div>
+<span class="more">Klik untuk pelajari lebih lanjut</span>
+</a>
+<a class="sq blue" href="#cara-menyusun">
+<div class="chd"><h3>Panduan Penyusunan Rintek LB3</h3></div>
+<div>
+<div class="bars" aria-hidden="true"><div class="bar"><span style="width:94%"></span></div><div class="bar"><span style="width:76%"></span></div><div class="bar"><span style="width:58%"></span></div><div class="bar"><span style="width:40%"></span></div></div>
+<p class="small" style="margin-top:14px">Penyusunan Dokumen Rincian Teknis Penyimpanan Limbah B3 mengacu pada ketentuan Peraturan Pemerintah Nomor 22 Tahun 2021</p>
+</div>
+<span class="more">Klik untuk pelajari lebih lanjut</span>
+</a>
+<a class="sq lilac" href="#bab-3" id="toBab3">
+<div class="chd"><h3>Ketentuan Teknis TPLB3</h3></div>
+<div>
+<svg viewBox="0 0 170 78" width="100%" height="78" aria-hidden="true">
+<defs><g id="dr"><rect x="0" y="6" width="34" height="56" rx="5" fill="#111"/><rect x="0" y="20" width="34" height="3" fill="#e8ddf7"/><rect x="0" y="44" width="34" height="3" fill="#e8ddf7"/><rect x="8" y="27" width="18" height="13" rx="2" fill="#e2ef84"/><ellipse cx="17" cy="6" rx="17" ry="4" fill="#333"/></g></defs>
+<use href="#dr" x="2" y="14"/><use href="#dr" x="44" y="14"/><use href="#dr" x="86" y="14"/>
+<path d="M134 74 L150 46 L166 74 Z" fill="#e2ef84" stroke="#111" stroke-width="3" stroke-linejoin="round"/><rect x="148.5" y="55" width="3" height="10" fill="#111"/><rect x="148.5" y="67" width="3" height="3" fill="#111"/>
+<rect x="0" y="76" width="170" height="2" fill="#111"/>
+</svg>
+<p class="small" style="margin-top:14px">TPLB3 (Tempat Penyimpanan Limbah B3). Ketentuan teknis TPLB3 mengacu pada Peraturan Menteri LHK Nomor 6 Tahun 2021</p>
+</div>
+<span class="more">Klik untuk pelajari lebih lanjut</span>
+</a>
+</div>
+</div></header>
+
+<section id="kewajiban" class="band"><div class="wrap grid2">
+<div>
+<h2>Kenapa wajib<br><span class="g">mengelola Limbah B3?</span></h2>
+<div class="callout">Pelaku Usaha dan/atau Kegiatan WAJIB mengelola seluruh Limbah B3 yang dihasilkan dari kegiatannya sendiri.</div>
+</div>
+<div class="chain" id="chain"></div>
+</div></section>
+
+<section id="alur" class="band" style="background:var(--card)"><div class="wrap">
+<h2>Alur di<br><span class="g">DLH Kota Semarang</span></h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="flow" id="flow" role="tabpanel"></div>
+<p class="note" id="flownote"></p>
+</div></section>
+
+<section id="cara-menyusun" class="band"><div class="wrap grid2">
+<div>
+<h2>Cara<br><span class="g">menyusun rintek</span></h2>
+<p class="lead" style="margin-top:20px">Secara umum, penyusunan Dokumen Rincian Teknis Penyimpanan Limbah B3 mengacu pada hal-hal yang wajib dimuat dalam rincian teknis sesuai Peraturan Pemerintah Nomor 22 Tahun 2021. Untuk informasi lebih lanjut, silakan akses Panduan Penyusunan di bawah ini.</p>
+<a class="btn" id="btnPanduan">Buka Panduan Penyusunan ↗</a>
+</div>
+<div class="sys" id="sys"></div>
+</div></section>
+
+<section id="dokumen" class="band" style="background:var(--card)"><div class="wrap">
+<h2>Unduh Dokumen<br><span class="g">Relevan</span></h2>
+<div class="res-grid" id="res"></div>
+</div></section>
+
+<script>
+{
+/* ISI TAUTAN DI SINI. Kosongkan ('') bila belum tersedia: kartu tampil sebagai "Tautan menyusul". */
+const LINKS={
+  panduan:'https://drive.google.com/file/d/175uR4uhBzDAK_N1ofGWrSiFwtSENAMNB/view',    // PDF Panduan Penyusunan Rintek LB3
+  checklist:'https://drive.google.com/file/d/12NiOXv0k4_Mo9df2utd-1oRyYjsKu5Aa/view',  // PDF Checklist Kelengkapan Rintek
+  daftar:'https://drive.google.com/file/d/1lEIz-UFSfWWzYE702G7M0Tnw_B-3D3ce/view',     // XLSX Daftar Limbah B3 yang wajib dikelola
+  alur:'',     // PDF Alur Rintek
+  sop:'',      // PDF SOP Pengintegrasian Rincian Teknis Penyimpanan Limbah B3
+  lainnya:'https://drive.google.com/drive/folders/1iNndCrvaypia2lopP12Wq8djtZP4tP3l'   // Folder Google Drive dokumen lainnya
+};
+/* Nomor WhatsApp konsultasi, format internasional tanpa + dan spasi, contoh: 6281234567890 */
+const WA='6282245253663';
+const ok=u=>/^https?:\/\//.test(u||'');
+const esc=u=>String(u).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+
+const CHAIN=[
+ ['Pelaku usaha menghasilkan Limbah B3','Kegiatan produksi, operasional, maupun penunjang dapat menghasilkan Limbah B3.'],
+ ['Wajib mengelola Limbah B3 dari kegiatan sendiri','Setiap Limbah B3 yang dihasilkan menjadi tanggung jawab pelaku usaha yang menghasilkannya.'],
+ ['Wajib memiliki TPLB3','Limbah B3 yang dihasilkan wajib disimpan di Tempat Penyimpanan Limbah B3 yang memenuhi ketentuan.'],
+ ['TPLB3 wajib memiliki Rintek LB3','Rincian Teknis Penyimpanan Limbah B3 memuat ketentuan teknis TPLB3 yang dimiliki pelaku usaha.'],
+ ['Rintek diintegrasikan ke Persetujuan Lingkungan','Rintek LB3 dimuat sebagai lampiran Surat Keputusan Persetujuan Lingkungan atau Perubahan Persetujuan Lingkungan.']
+];
+document.getElementById('chain').innerHTML=CHAIN.map(([t,p],i)=>`<div class="link"><div class="dot">${i===CHAIN.length-1?'✓':'↓'}</div><div class="box"><h3>${t}</h3><p>${p}</p></div></div>`).join('');
+
+const FLOWS={
+ baru:{label:'Persetujuan Lingkungan baru',steps:[
+  ['Pemrakarsa','Menyusun dokumen rintek','Rintek disusun bersama dokumen lingkungan (AMDAL atau UKL-UPL) mengikuti Panduan Penyusunan DLH.'],
+  ['Pemrakarsa','Mengajukan permohonan','Permohonan Persetujuan Lingkungan beserta dokumen rintek diajukan satu pintu melalui DPMPTSP Kota Semarang.'],
+  ['DLH','Memeriksa rintek','DPMPTSP meneruskan permohonan ke DLH Kota Semarang. DLH Kota Semarang memeriksa rintek, termasuk dalam rapat pembahasan dokumen lingkungan.'],
+  ['DLH','Menyusun draf lampiran','Bila memenuhi ketentuan, DLH Kota Semarang menyusun draf lampiran SK. Bila belum, rintek dikembalikan kepada pemrakarsa dengan catatan perbaikan.'],
+  ['DPMPTSP','Persetujuan terbit','Lampiran rintek dimuat dalam Persetujuan Lingkungan yang ditandatangani Kepala DPMPTSP atas nama Wali Kota.']],
+  note:'Seluruh permohonan Persetujuan Lingkungan, termasuk integrasi rintek, diajukan satu pintu melalui DPMPTSP Kota Semarang.'},
+ ubah:{label:'Perubahan Persetujuan Lingkungan',steps:[
+  ['Pemrakarsa','Menyusun dokumen rintek','Rintek disusun untuk kondisi penyimpanan Limbah B3 yang berjalan atau yang direncanakan berubah.'],
+  ['Pemrakarsa','Mengajukan perubahan','Permohonan Perubahan Persetujuan Lingkungan beserta dokumen rintek diajukan satu pintu melalui DPMPTSP Kota Semarang.'],
+  ['DLH','Verifikasi lapangan','DPMPTSP meneruskan permohonan ke DLH Kota Semarang, lalu DLH Kota Semarang melakukan verifikasi lapangan, termasuk ke lokasi TPLB3.'],
+  ['DLH','Memeriksa dan menyusun lampiran','DLH Kota Semarang memeriksa rintek berdasarkan dokumen dan hasil verifikasi lapangan, lalu menyusun draf lampiran SK atau catatan perbaikan.'],
+  ['DPMPTSP','Perubahan terbit','Lampiran rintek dimuat dalam Perubahan Persetujuan Lingkungan yang ditandatangani Kepala DPMPTSP atas nama Wali Kota.']],
+  note:'Seluruh permohonan Persetujuan Lingkungan dan Perubahan Persetujuan Lingkungan, termasuk integrasi rintek, diajukan satu pintu melalui DPMPTSP Kota Semarang.'}
+};
+const tabs=document.getElementById('tabs'),flow=document.getElementById('flow'),fnote=document.getElementById('flownote');
+tabs.innerHTML=Object.entries(FLOWS).map(([k,v],i)=>`<button role="tab" data-k="${k}" aria-selected="${i===0}">${v.label}</button>`).join('');
+const show=k=>{const f=FLOWS[k];flow.innerHTML=f.steps.map((s,i)=>`<div class="step${i===f.steps.length-1?' hl':''}"><div class="sh"><span class="no">${i+1}</span><span class="who">${s[0]}</span></div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');fnote.textContent=f.note;
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));try{localStorage.setItem('rintek-tab',k)}catch(e){}};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+let start='baru';try{const s=localStorage.getItem('rintek-tab');if(FLOWS[s])start=s}catch(e){}
+show(start);
+
+const SYS=[
+ ['Bagian awal','Cover, lembar pengesahan, kata pengantar',['Cover dengan nama usaha dan judul dokumen','Lembar pengesahan dengan tanda tangan pimpinan, cap, dan nomor perusahaan','Kata pengantar dan daftar isi']],
+ ['BAB 1','Deskripsi usaha dan/atau kegiatan',['Identitas usaha dan/atau kegiatan, alamat, dan penanggung jawab','Uraian kegiatan, bahan baku, proses produksi, dan kapasitas','Jumlah tenaga kerja dan jam operasional']],
+ ['BAB 2','Identifikasi Limbah B3',['Nama, kode, dan kategori setiap jenis Limbah B3','Sumber dan jumlah timbulan Limbah B3','Karakteristik Limbah B3','Potensi kedaruratan, bila belum memiliki program kedaruratan']],
+ ['BAB 3','Lokasi dan TPLB3',['Titik koordinat dan peta lokasi TPLB3','Dimensi, kapasitas, dan gambar teknis TPLB3','Pernyataan kecukupan kapasitas TPLB3 terhadap timbulan Limbah B3','Rancang bangun TPLB3: lantai kedap air dengan kemiringan ke saluran dan bak penampung ceceran, atap pelindung dari air hujan, ventilasi dan penerangan','Tata letak penyimpanan, simbol dan label, serta sarana tanggap darurat (APAR, spill kit, P3K)'],'bab-3'],
+ ['BAB 4','SOP penyimpanan Limbah B3',['SOP pengemasan serta pemberian simbol dan label','SOP pencatatan (logbook) Limbah B3','SOP tanggap darurat untuk tumpahan dan kebakaran','SOP penyerahan Limbah B3 kepada pihak berizin']],
+ ['BAB 5','Pernyataan kesanggupan',['Pernyataan kesanggupan memenuhi ketentuan penyimpanan Limbah B3, ditandatangani pimpinan usaha']],
+ ['Lampiran','Dokumen pendukung',['Foto TPLB3 dan fasilitasnya','Gambar teknis atau denah TPLB3','Bukti kerja sama dengan pengangkut atau pengolah Limbah B3 berizin']]
+];
+document.getElementById('sys').innerHTML=SYS.map(([a,b,items,id])=>`<details${id?` id="${id}"`:''}><summary><span>${a}<small>${b}</small></span><span class="pm">+</span></summary><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+const openBab3=()=>{const d=document.getElementById('bab-3');if(d)d.open=true};
+document.getElementById('toBab3').addEventListener('click',openBab3);
+if(location.hash==='#bab-3')openBab3();
+
+const bp=document.getElementById('btnPanduan');
+if(ok(LINKS.panduan)){bp.href=LINKS.panduan;bp.target='_blank';bp.rel='noopener'}else{bp.classList.add('off');bp.textContent='Panduan Penyusunan (tautan menyusul)';bp.setAttribute('aria-disabled','true')}
+
+
+const RES=[
+ ['panduan','lime','PDF','Panduan Penyusunan Rintek LB3','Penjelasan lengkap, format dokumen, dan contoh pengisian.'],
+ ['checklist','blue','PDF','Checklist Kelengkapan Dokumen Rintek LB3','Daftar periksa kelengkapan dokumen rintek sebelum diajukan.'],
+ ['daftar','lilac','Spreadsheet','Daftar Limbah B3 yang Wajib Dikelola Pelaku Usaha','Daftar jenis Limbah B3 yang wajib dikelola oleh Pelaku Usaha dan/atau Kegiatan.'],
+ ['alur','','PDF','Alur Rintek LB3','Alur integrasi rintek ke dalam Persetujuan Lingkungan.'],
+ ['sop','','PDF','SOP Pengintegrasian Rincian Teknis Penyimpanan Limbah B3','SOP pengintegrasian rintek ke dalam Persetujuan Lingkungan.'],
+ ['lainnya','','Google Drive','Dokumen lainnya','Folder berisi dokumen pendukung lainnya.']
+];
+document.getElementById('res').innerHTML=RES.map(([k,c,kind,t,p])=>{const u=LINKS[k],y=ok(u);return `<a class="res ${c}${y?'':' off'}" ${y?`href="${esc(u)}" target="_blank" rel="noopener"`:'aria-disabled="true"'}><span class="k">${kind}</span><div><h3>${t}</h3><p>${p}</p></div><div class="foot"><span>${y?(k==='lainnya'?'Buka folder':'Buka dokumen'):'Tautan menyusul'}</span><span class="arrow">↗</span></div></a>`}).join('');
+
+const wa=document.getElementById('waBtn');
+if(/^\d{9,15}$/.test(WA)){wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Halo, saya ingin konsultasi terkait Rincian Teknis Penyimpanan Limbah B3.');wa.target='_blank';wa.rel='noopener';wa.textContent='Konsultasi via WhatsApp ↗'}else{wa.classList.add('off');wa.textContent='WhatsApp (nomor menyusul)';wa.setAttribute('aria-disabled','true')}
+
+const navLinks=[...document.querySelectorAll('#nav a')],menu=document.getElementById('nav'),mb=document.getElementById('menuBtn'),cur=document.getElementById('cur');
+const setMenu=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',e=>{e.stopPropagation();setMenu(menu.hidden)});
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('.navin'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);mb.focus()}});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)cur.textContent=a.textContent})}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('header[id],section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
